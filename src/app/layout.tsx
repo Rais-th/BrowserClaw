@@ -21,9 +21,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const SITE_URL = "https://dialysh-ai.vercel.app";
-const SITE_TITLE = "Zion, the OpenClaw of you";
+const SITE_TITLE = "BrowserClaw, your AI in your browser";
 const SITE_DESC =
-  "Zion is a personal AI agent that compounds context on YOU. Health, fitness, work, money, learning, relationships, side projects, anything. Memory in your browser via SQLite. Local-first by design.";
+  "BrowserClaw is a personal AI agent that compounds context on YOU. Work, money, learning, fitness, relationships, side projects, anything. Memory in your browser via SQLite. Local-first by design.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESC,
     url: SITE_URL,
-    siteName: "Zion",
+    siteName: "BrowserClaw",
     type: "website",
     locale: "en_US",
   },

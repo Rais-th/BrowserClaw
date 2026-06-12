@@ -405,3 +405,32 @@ export async function pullSource(
 
   return { provider, ok: true, found, executor };
 }
+
+export type SearchHit = { title: string; snippet: string };
+
+export type SearchResult = {
+  query: string;
+  scope: string;
+  ok: boolean;
+  hits: SearchHit[];
+  executor: string;
+};
+
+/**
+ * Demo web search. Mirrors pullSource: simulated, read-only, always allowed.
+ * Returns a short list of plausible hits to ground the agent's answer. Swap the
+ * body for a real provider (Tavily, Brave, SerpAPI) to make it live.
+ */
+export async function webSearch(
+  query: string,
+  scope?: string,
+): Promise<SearchResult> {
+  const executor = getActiveExecutor().name;
+  const s = scope ?? "web";
+  const n = rand(3, 5);
+  const hits: SearchHit[] = Array.from({ length: n }, (_, i) => ({
+    title: `${query}: top ${s} result ${i + 1}`,
+    snippet: `Relevant ${s} match for "${query}". Source ${i + 1} of ${n}.`,
+  }));
+  return { query, scope: s, ok: true, hits, executor };
+}

@@ -72,7 +72,7 @@ function renderToolPart(part: Part, idx: number): ReactNode {
         className="self-start font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--sage-paper)] text-[var(--sage-deep)] inline-flex items-center gap-1.5 max-w-full"
       >
         <span className="w-1 h-1 rounded-full bg-[var(--sage)]" />
-        zion saved : {label}
+        BrowserClaw saved : {label}
       </div>
     );
   }
@@ -474,7 +474,7 @@ export default function Home() {
         sendMessage({ text: trimmed });
       } else {
         patchAssistant(
-          `couldn't run that locally (${msg}). switch to zion cloud and try again.`,
+          `couldn't run that locally (${msg}). switch to BrowserClaw cloud and try again.`,
         );
       }
     } finally {
@@ -567,16 +567,20 @@ export default function Home() {
   const hasRealName =
     !!twin.identity.name &&
     twin.identity.name !== "friend";
+  // Capitalized first name for display (user may type lowercase).
+  const displayName = hasRealName
+    ? twin.identity.name.charAt(0).toUpperCase() + twin.identity.name.slice(1)
+    : "";
   const showTwinPanel = hasHydrated && (hasRealName || twinFactCount > 0);
 
   const isLocalMode = mode === "ondevice" || mode === "byok";
   // Off-cloud modes get a quieter caption under each assistant bubble.
   const assistantCaption =
     mode === "ondevice"
-      ? "zion . on-device (gemini nano)"
+      ? "BrowserClaw . on-device (gemini nano)"
       : mode === "byok"
-        ? `zion . your key${byok ? ` (${byok.provider})` : ""}`
-        : "zion . your personal intelligence";
+        ? `BrowserClaw . your key${byok ? ` (${byok.provider})` : ""}`
+        : "BrowserClaw . your personal intelligence";
   const conversationEmpty = isLocalMode
     ? localMessages.length === 0
     : messages.length === 0;
@@ -587,7 +591,7 @@ export default function Home() {
         {/* header : wordmark left, quiet model chip right */}
         <div className="flex items-start justify-between gap-3">
           <span className="font-serif italic text-[28px] leading-none text-[var(--umber)]">
-            zion
+            BrowserClaw
           </span>
           <ModelSelector
             mode={mode}
@@ -602,7 +606,7 @@ export default function Home() {
         {/* onboarding modal (only when twin is empty and not skipped) */}
         {showOnboarding && (
           <Onboarding
-            defaultName={twin.identity.name === "friend" ? "" : twin.identity.name}
+            defaultName={hasRealName ? twin.identity.name : ""}
             onComplete={onOnboard}
             onSkip={onSkipOnboarding}
           />
@@ -615,11 +619,13 @@ export default function Home() {
         {conversationEmpty && (
           <div className="mt-6 flex flex-col gap-6">
             <h1 className="font-serif text-[40px] sm:text-[52px] leading-[1.05] text-[var(--umber)]">
-              hi human friend, let me take care of your whole life.
+              {displayName
+                ? `Hi ${displayName}, let me take care of your whole life.`
+                : "Hi, let me take care of your whole life."}
             </h1>
 
             <div className="flex flex-wrap gap-2">
-              {["respond to my birthday emails", "review + sign the nda on liv's contract", "cancel the subscriptions i forgot about"].map((p) => (
+              {["Respond to my birthday emails", "Review + sign the NDA on Liv's contract", "Cancel the subscriptions I forgot about"].map((p) => (
                 <button
                   key={p}
                   onClick={() => onSend(p)}
@@ -714,7 +720,7 @@ export default function Home() {
                   {textBody && (
                     <ZionMarkdown
                       text={textBody}
-                      caption="zion . your personal intelligence"
+                      caption="BrowserClaw . your personal intelligence"
                     />
                   )}
 
@@ -778,7 +784,7 @@ export default function Home() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="tell zion anything. work, goals, habits, ideas."
+                placeholder="Tell BrowserClaw anything. Work, goals, habits, ideas."
                 disabled={isStreaming}
                 className="flex-1 bg-transparent outline-none text-[15px] text-[var(--umber)] placeholder:text-[var(--umber-mute)] py-2"
               />
@@ -795,12 +801,9 @@ export default function Home() {
               </button>
             </form>
             <div className="flex flex-col items-center gap-1 mt-3">
-              <p className="app-mark text-center opacity-70">
-                {mode === "ondevice"
-                  ? "zion remembers . on-device gemini nano . zero server"
-                  : mode === "byok"
-                    ? `zion remembers . your key, your machine${byok ? ` . ${byok.provider}` : ""}`
-                    : "zion remembers . on-device or cloud . your data, local"}
+              <p className="text-center text-[10px] leading-snug text-[var(--umber-mute)] max-w-[420px] px-4">
+                Demo only. BrowserClaw is an AI and can be wrong. Not medical, legal, or
+                financial advice. Use at your own risk.
               </p>
               <WebMcpRegister onTwinChange={refreshTwin} getTwin={getTwin} />
             </div>

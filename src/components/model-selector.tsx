@@ -14,9 +14,9 @@ import {
 } from "@/lib/model-router";
 
 const MODES: { mode: ModelMode; label: string }[] = [
-  { mode: "cloud", label: "cloud" },
-  { mode: "ondevice", label: "on-device" },
-  { mode: "byok", label: "your key" },
+  { mode: "cloud", label: "Cloud" },
+  { mode: "ondevice", label: "On-device" },
+  { mode: "byok", label: "Your key" },
 ];
 
 function nanoNote(state: NanoAvailability): string | null {

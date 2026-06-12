@@ -4,7 +4,7 @@
  * A single evolving record that compounds context on one person across
  * sessions. Persisted client-side (localStorage + browser SQLite) so the
  * twin survives a refresh and never leaves the device. Sent with every
- * chat request so Zion always answers grounded in what it knows.
+ * chat request so the agent always answers grounded in what it knows.
  */
 
 import { z } from "zod";
@@ -398,6 +398,20 @@ export const PullSourceInputSchema = z.object({
 });
 
 export type PullSourceInput = z.infer<typeof PullSourceInputSchema>;
+
+export const SearchInputSchema = z.object({
+  query: z
+    .string()
+    .describe(
+      "What to search the web for, e.g. 'best phosphate binders 2026', 'flights MEM to LAX next week', 'is product X still in stock'.",
+    ),
+  scope: z
+    .enum(["web", "news", "shopping", "local"])
+    .optional()
+    .describe("Search vertical. Defaults to web."),
+});
+
+export type SearchInput = z.infer<typeof SearchInputSchema>;
 
 export type RememberInput = z.infer<typeof RememberInputSchema>;
 export type LogMealInput = z.infer<typeof LogMealInputSchema>;

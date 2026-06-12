@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 
 export const alt =
-  "Zion, the OpenClaw of you. Personal AI that remembers everything in your browser.";
+  "BrowserClaw. Personal AI that remembers everything in your browser.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default async function OGImage() {
               background: "#7A9B6F",
             }}
           />
-          zion . openclaw of chronic care
+          browserclaw . your ai, in your browser
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

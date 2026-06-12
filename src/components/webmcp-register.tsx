@@ -104,13 +104,13 @@ export function WebMcpRegister({
       {
         name: "ask_zion",
         description:
-          "Talk to Zion, the personal intelligence. Send a message and get Zion's reply. Use this to ask, plan, or get Zion to do something.",
+          "Talk to BrowserClaw, the personal intelligence. Send a message and get BrowserClaw's reply. Use this to ask, plan, or get BrowserClaw to do something.",
         inputSchema: {
           type: "object",
           properties: {
             message: {
               type: "string",
-              description: "What to say to Zion.",
+              description: "What to say to BrowserClaw.",
             },
           },
           required: ["message"],

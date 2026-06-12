@@ -10,13 +10,13 @@ export type OnboardingResult = {
 // General life domains zion can help across. The field name "diagnosis" is kept
 // for the existing onComplete contract; it just carries the chosen focus area.
 const CONDITIONS = [
-  "fitness + nutrition",
-  "productivity + work",
-  "learning a new skill",
-  "money + saving",
-  "relationships",
-  "side project",
-  "other",
+  "Fitness + nutrition",
+  "Productivity + work",
+  "Learning a new skill",
+  "Money + saving",
+  "Relationships",
+  "Side project",
+  "Other",
 ];
 
 type Props = {
@@ -34,7 +34,7 @@ export function Onboarding({
   const [diagnosis, setDiagnosis] = useState<string | null>(null);
   const [otherText, setOtherText] = useState("");
 
-  const isOther = diagnosis === "other";
+  const isOther = diagnosis === "Other";
   const finalDiagnosis = isOther ? otherText.trim() : diagnosis ?? "";
   const canSubmit = name.trim().length > 0 && finalDiagnosis.length > 0;
 
@@ -74,10 +74,10 @@ export function Onboarding({
 
         <header className="flex flex-col gap-1.5 pr-6">
           <h2 className="font-serif italic text-[24px] text-[var(--umber)] leading-tight">
-            set up zion
+            Set up BrowserClaw
           </h2>
           <p className="text-[13px] text-[var(--umber-soft)]">
-            two quick things, then it learns the rest as you talk.
+            Two quick things, then it learns the rest as you talk.
           </p>
         </header>
 
@@ -85,14 +85,14 @@ export function Onboarding({
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="your first name"
+          placeholder="Type your first name"
           autoFocus
           className="bg-[var(--ivory)] border border-[var(--line-soft)] rounded-xl px-3.5 py-2.5 text-[15px] text-[var(--umber)] placeholder:text-[var(--umber-mute)] outline-none focus:border-[var(--sage)] transition"
         />
 
         <div className="flex flex-col gap-2">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--umber-mute)]">
-            what should i help with?
+            What should I help with?
           </span>
           <div className="flex flex-wrap gap-1.5">
             {CONDITIONS.map((c) => {
@@ -118,7 +118,7 @@ export function Onboarding({
               type="text"
               value={otherText}
               onChange={(e) => setOtherText(e.target.value)}
-              placeholder="describe what you want help with"
+              placeholder="Describe what you want help with"
               className="bg-[var(--ivory)] border border-[var(--line-soft)] rounded-xl px-3 py-2 text-[14px] text-[var(--umber)] placeholder:text-[var(--umber-mute)] outline-none focus:border-[var(--sage)] transition mt-1"
             />
           )}
@@ -130,7 +130,7 @@ export function Onboarding({
             onClick={onSkip}
             className="font-mono text-[10px] uppercase tracking-wider text-[var(--umber-mute)] hover:text-[var(--terracotta)] cursor-pointer"
           >
-            skip for now
+            Skip for now
           </button>
           <button
             type="button"
@@ -140,7 +140,7 @@ export function Onboarding({
             }
             className="font-serif italic text-[15px] rounded-full px-6 py-2 bg-[var(--sage)] hover:bg-[var(--sage-deep)] text-white disabled:opacity-40 transition cursor-pointer"
           >
-            start
+            Start
           </button>
         </div>
       </section>

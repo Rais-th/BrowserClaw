@@ -56,7 +56,11 @@ export function TwinPanel({ twin, onReset }: Props) {
   const [open, setOpen] = useState(false);
 
   const id = twin.identity;
-  const name = id.name && id.name !== "friend" ? id.name : "you";
+  const rawName = id.name && id.name !== "friend" ? id.name : "you";
+  const name =
+    rawName === "you"
+      ? "you"
+      : rawName.charAt(0).toUpperCase() + rawName.slice(1);
 
   const prefCount =
     twin.preferences.loves.length +
@@ -108,10 +112,10 @@ export function TwinPanel({ twin, onReset }: Props) {
       >
         <div className="flex flex-col gap-1 min-w-0">
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--umber-mute)]">
-            zion knows
+            BrowserClaw knows
           </span>
           <span className="font-serif italic text-[19px] text-[var(--umber)] leading-tight">
-            {factCount} things about {name}
+            {factCount} {factCount === 1 ? "thing" : "things"} about {name}
           </span>
           {idLine && (
             <span className="font-mono text-[10px] tracking-wide text-[var(--umber-mute)]">
@@ -216,7 +220,7 @@ export function TwinPanel({ twin, onReset }: Props) {
                 </ul>
               </Section>
 
-              <Section label="patterns zion learned" count={twin.patterns.length}>
+              <Section label="patterns BrowserClaw learned" count={twin.patterns.length}>
                 <ul className="flex flex-col gap-1.5">
                   {twin.patterns.slice(0, 8).map((p, i) => (
                     <Row key={i}>{p}</Row>
@@ -326,7 +330,7 @@ export function TwinPanel({ twin, onReset }: Props) {
             onClick={onReset}
             className="self-end font-mono text-[9px] uppercase tracking-wider text-[var(--umber-mute)] hover:text-[var(--terracotta)] transition cursor-pointer pt-1"
           >
-            reset zion
+            reset browserclaw
           </button>
         </div>
       )}
